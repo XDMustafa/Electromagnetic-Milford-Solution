@@ -1,0 +1,28 @@
+\begin{problem}{2.7}
+\dade{$-q$ در مبدأ و $+\tfrac{1}{3}q$ در $(a,0,0)$.}
+\khaste{(الف) نقطه‌ی $\vec{E}=0$ روی محور $x$؛ (ب) سطح هم‌پتانسیل گذرنده از آن در صفحه‌ی $xy$ و اینکه آیا کمینه‌ی واقعی پتانسیل است.}
+\end{problem}
+
+\begin{solution}
+\begin{align*}
+E_x(x) &= \frac{q}{4\pi\varepsilon_0}\left[ -\frac{1}{x^2} + \frac{1/3}{(x-a)^2} \right] = 0 \\
+&\implies x^2 = 3(x-a)^2 \implies x = \frac{3 \pm \sqrt{3}}{2}\, a
+\end{align*}
+نقطه $x=\frac{3-\sqrt{3}}{2}a$ بین دو بار است و آنجا میدان دو بار هم‌جهت‌اند، پس قابل قبول نیست:
+\answer{x = \frac{3+\sqrt{3}}{2}\, a \approx 2.37\, a}
+
+\begin{align*}
+\varphi(x,y,0) = \frac{q}{4\pi\varepsilon_0}
+\left[ -\frac{1}{\sqrt{x^2 + y^2}} + \frac{1/3}{\sqrt{(x-a)^2+y^2}} \right]
+\end{align*}
+\end{solution}
+
+\begin{numerics}[Codes/Milford_sol2.ipynb]
+\simfig[1]{ch02_p07.pdf}{سطوح هم‌پتانسیل در صفحه $xy$ برای $a=1$}
+\simfig[0.6]{ch02_p07_3D.pdf}{نمای سه بعدی از وضعیت چگالی بار}
+\begin{remark}[کمینه یا زینی؟]
+خیر. طبق قضیه ارنشا، در ناحیه بدون بار ($\nabla^2\varphi = 0$) پتانسیل کمینه یا بیشینه محلی ندارد.
+این نقطه زینی است: در امتداد محور $x$ کمینه و در جهت عمود بر آن بیشینه است،
+و در نمودار، دو شاخه سطح هم‌پتانسیل روی همین نقطه یکدیگر را قطع می‌کنند.
+\end{remark}
+\end{numerics}

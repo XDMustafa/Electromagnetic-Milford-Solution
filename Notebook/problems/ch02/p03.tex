@@ -1,0 +1,23 @@
+\begin{problem}{2.3}
+\dade{سه بار $q = 4\times10^{-9}\,\text{C}$ در سه رأس مربعی به ضلع $15\,\text{cm}$.}
+\khaste{اندازه و جهت $\vec{E}$ در رأس چهارم.}
+\end{problem}
+
+\begin{solution}
+\begin{sidefig}[0.35]{2.3fig-sol.png}
+رأس خالی (پایین سمت راست) را مبدأ می‌گیریم و بارها را در $(-a,0)$، $(0,a)$ و $(-a,a)$
+با $a = 0.15\,\text{m}$. میدان هر بار در مبدأ از آن بار دور می‌شود:
+\begin{align*}
+\vec{E}_1 &= \frac{kq}{a^2}\,\hat{x}, \qquad \vec{E}_2 = -\frac{kq}{a^2}\,\hat{y} \\
+\vec{E}_3 &= \frac{kq}{2a^2}\,\frac{\hat{x}-\hat{y}}{\sqrt{2}}
+\end{align*}
+\end{sidefig}
+\begin{align*}
+\vec{E}_{tot} = \frac{kq}{a^2}\left(1 + \frac{1}{2\sqrt{2}}\right)(\hat{x}-\hat{y}),
+\qquad
+|\vec{E}_{tot}| = \frac{kq}{a^2}\left(\sqrt{2} + \frac{1}{2}\right)
+\end{align*}
+با $\dfrac{kq}{a^2} = \dfrac{9\times10^9 \times 4\times10^{-9}}{(0.15)^2} = 1600\ \text{N/C}$:
+\answer{|\vec{E}_{tot}| \approx 3.06\times 10^{3}\ \text{N/C}}
+جهت میدان روی قطر مربع و رو به بیرون آن است، یعنی $45^\circ$ زیر محور $+x$.
+\end{solution}

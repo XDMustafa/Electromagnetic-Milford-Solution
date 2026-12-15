@@ -1,0 +1,78 @@
+\begin{problem}{2.15}
+\dade{توزیع کروی $\rho = \rho(r)$، $\varphi(\infty) = 0$.
+\[
+\text{(الف)}\ \rho = \begin{cases} A/r & r \le R \\ 0 & r > R \end{cases}
+\qquad
+\text{(ب)}\ \rho = \begin{cases} \rho_0 & r \le R \\ 0 & r > R \end{cases}
+\]}
+\khaste{$E(r)$، و $\varphi(r)$ از انتگرال‌گیری $E$.}
+\begin{center}\input{figures/ch02/p15}\end{center}
+\end{problem}
+
+\begin{solution}
+\begin{align*}
+\checkmark \quad & \oint_S \vec{E}(r) \cdot d\vec{s} = \frac{Q_{enc}}{\varepsilon_0} \\[1em]
+& E(r)\, 4\pi r^2 = \frac{Q_{enc}}{\varepsilon_0} \qquad \boxed{E(r) = \frac{Q_{enc}}{4\pi \varepsilon_0 r^2}} \\[1.5em]
+\checkmark \quad & Q_{enc} = \int \rho\, dv = \iiint \rho(r')\, {r'}^2 \sin\theta\, dr'\, d\theta\, d\phi \\[0.5em]
+& \boxed{Q_{enc} = 4\pi \int_0^r \rho(r')\, {r'}^2\, dr'} \\[1.5em]
+\checkmark \quad & \varphi(r) = - \int_{\infty}^r \vec{E}(r') \cdot d\vec{r}' = \int_r^\infty \vec{E}(r') \cdot d\vec{r}'
+  \quad ; \quad \varphi(\infty) = 0 \\[0.5em]
+& \boxed{\varphi(r) = \int_r^\infty E(r')\, dr'}
+\end{align*}
+
+\textbf{(الف)} \quad $\rho(r) = A/r$
+\begin{align*}
+\boxed{r > R} \quad & Q_{enc} = 4\pi \int_0^R \frac{A}{r'}\, {r'}^2\, dr' = 2\pi A R^2 \\[1em]
+& E(r) = \frac{2\pi A R^2}{4\pi \varepsilon_0 r^2} = \frac{A R^2}{2 \varepsilon_0 r^2} \\[1em]
+& \varphi(r) = \int_r^\infty \frac{A R^2}{2 \varepsilon_0 {r'}^2}\, dr'
+  = \left. - \frac{A R^2}{2 \varepsilon_0} \frac{1}{r'} \right|_r^\infty = \frac{A R^2}{2 \varepsilon_0 r} \\[1.5em]
+\boxed{0 \leq r \leq R} \quad & Q_{enc} = 4\pi \int_0^r \frac{A}{r'}\, {r'}^2\, dr' = 2\pi A r^2 \\[1em]
+& E(r) = \frac{2\pi A r^2}{4\pi \varepsilon_0 r^2} = \frac{A}{2 \varepsilon_0} \\[1em]
+& \varphi(r) = \int_r^R E(r')\, dr' + \int_R^\infty E(r')\, dr' \\[0.5em]
+& \qquad = \int_r^R \frac{A}{2 \varepsilon_0}\, dr' + \int_R^\infty \frac{A R^2}{2 \varepsilon_0 {r'}^2}\, dr' \\[0.5em]
+& \qquad = \frac{A}{2 \varepsilon_0} (R - r) + \left[ - \frac{A R^2}{2 \varepsilon_0} \frac{1}{r'} \right]_R^\infty
+  = \frac{A}{2 \varepsilon_0} (R - r) + \frac{A R}{2 \varepsilon_0} \\[0.5em]
+& \qquad = \frac{A}{2 \varepsilon_0} (2R - r)
+\end{align*}
+\answer{E(r) = \begin{cases} \dfrac{A}{2\varepsilon_0} & r \le R \\[6pt] \dfrac{A R^2}{2\varepsilon_0 r^2} & r > R \end{cases}
+\qquad
+\varphi(r) = \begin{cases} \dfrac{A}{2\varepsilon_0}(2R - r) & r \le R \\[6pt] \dfrac{A R^2}{2\varepsilon_0 r} & r > R \end{cases}}
+
+\textbf{(ب)} \quad $\rho(r) = \rho_0$
+\begin{align*}
+\boxed{r > R} \quad & Q_{enc} = 4\pi \int_0^R \rho_0\, {r'}^2\, dr' = \frac{4}{3}\pi \rho_0 R^3 \\[1em]
+& E(r) = \frac{\rho_0 \frac{4}{3}\pi R^3}{4\pi \varepsilon_0 r^2} = \frac{\rho_0 R^3}{3 \varepsilon_0 r^2} \\[1em]
+& \varphi(r) = \int_r^\infty \frac{\rho_0 R^3}{3 \varepsilon_0 {r'}^2}\, dr'
+  = \frac{\rho_0 R^3}{3 \varepsilon_0} \left(-\frac{1}{r'}\right)\bigg|_r^\infty = \frac{\rho_0 R^3}{3 \varepsilon_0 r} \\[1.5em]
+\boxed{0 \leq r \leq R} \quad & Q_{enc} = 4\pi \int_0^r \rho_0\, {r'}^2\, dr' = \frac{4}{3}\pi \rho_0 r^3 \\[1em]
+& E(r) = \frac{\rho_0 \frac{4}{3}\pi r^3}{4\pi \varepsilon_0 r^2} = \frac{\rho_0 r}{3 \varepsilon_0} \\[1em]
+& \varphi(r) = \int_r^R E(r')\, dr' + \int_R^\infty E(r')\, dr' \\[0.5em]
+& \qquad = \int_r^R \frac{\rho_0 r'}{3 \varepsilon_0}\, dr' + \int_R^\infty \frac{\rho_0 R^3}{3 \varepsilon_0 {r'}^2}\, dr' \\[0.5em]
+& \qquad = \frac{\rho_0}{3 \varepsilon_0} \left( \frac{{r'}^2}{2} \right)\bigg|_r^R + \frac{\rho_0 R^3}{3 \varepsilon_0} \frac{1}{R} \\[0.5em]
+& \qquad = \frac{\rho_0}{6 \varepsilon_0} (R^2 - r^2) + \frac{\rho_0 R^2}{3 \varepsilon_0}
+  = \frac{\rho_0}{6 \varepsilon_0} (3R^2 - r^2)
+\end{align*}
+\answer{E(r) = \begin{cases} \dfrac{\rho_0 r}{3\varepsilon_0} & r \le R \\[6pt] \dfrac{\rho_0 R^3}{3\varepsilon_0 r^2} & r > R \end{cases}
+\qquad
+\varphi(r) = \begin{cases} \dfrac{\rho_0}{6\varepsilon_0}(3R^2 - r^2) & r \le R \\[6pt] \dfrac{\rho_0 R^3}{3\varepsilon_0 r} & r > R \end{cases}}
+\end{solution}
+
+\begin{remark}[تعمیم]
+هر دو حالت، موارد خاص توزیع توانی $\rho(r) = \rho_0 (r/R)^n$ هستند: (الف) با $n=-1$ و $\rho_0 = A/R$،
+و (ب) با $n=0$. با همان روش:
+\begin{align*}
+E(r) = \begin{cases}
+  \dfrac{\rho_0\, r^{n+1}}{(n+3)\,\varepsilon_0 R^n} & r \le R \\[8pt]
+  \dfrac{\rho_0 R^3}{(n+3)\,\varepsilon_0 r^2} & r > R
+\end{cases}
+\qquad\Longrightarrow\qquad
+\frac{E(r)}{E(R)} = \begin{cases} (r/R)^{n+1} & r \le R \\ (R/r)^2 & r > R \end{cases}
+\end{align*}
+این نتیجه فقط برای $n > -3$ معنا دارد؛ در $n \le -3$ بار کل در نزدیکی مرکز واگرا می‌شود.
+بیرون کره، شکل توزیع اهمیتی ندارد و میدان فقط به بار کل بستگی دارد.
+بیشینه میدان روی سطح $r=R$ است، مگر اینکه $n < -1$ باشد که آنجا میدان در مرکز بی‌نهایت می‌شود.
+\end{remark}
+
+\begin{numerics}[Codes/Milford_sol2.ipynb]
+\simfig[0.9]{ch02_p15_field.pdf}{میدان نرمال‌شده $E(r)/E(R)$ برای چند مقدار $n$}
+\end{numerics}

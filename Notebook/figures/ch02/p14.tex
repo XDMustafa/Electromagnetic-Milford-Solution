@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % plates
+  \fill[gray!30] (0,-1.8) rectangle (0.12,1.8);
+  \fill[gray!30] (2.5,-1.8) rectangle (2.62,1.8);
+  \node[lbl, above] at (0.06,1.8) {$+\sigma$};
+  \node[lbl, above] at (2.56,1.8) {$-\sigma$};
+
+  % field between the plates
+  \foreach \y in {-1.2,-0.45,0.45,1.2}
+    \draw[field] (0.35,\y) -- (2.25,\y);
+  \node[lbl] at (1.31,0.82) {$\vec{E}$};
+
+  % Gaussian pillbox across the left plate
+  \draw[guide] (-0.7,-0.22) rectangle (0.8,0.22);
+  \node[lbl, left] at (-0.7,0) {$S$};
+
+  % outside
+  \node[lbl] at (-1.0,-1.2) {$\vec{E}=0$};
+  \node[lbl] at (3.6,-1.2)  {$\vec{E}=0$};
+
+  % gap
+  \draw[dim] (0.12,-2.15) -- (2.5,-2.15) node[midway, below, lbl] {$d$};
+\end{tikzpicture}

@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % conductor
+  \fill[gray!18, draw=gray!55, line width=.4pt] plot[smooth cycle, tension=.8]
+    coordinates {(-2.6,0) (-1.8,1.6) (0.5,1.9) (2.5,1.1) (2.7,-0.9) (0.8,-1.9) (-1.6,-1.6)};
+  % cavity
+  \fill[white, draw=accent, line width=.6pt] plot[smooth cycle, tension=.9]
+    coordinates {(-0.9,0) (-0.4,0.7) (0.6,0.6) (1.0,-0.2) (0.3,-0.8) (-0.6,-0.6)};
+  % induced charge on the cavity wall
+  \foreach \p in {(-0.65,0.05), (-0.25,0.48), (0.5,0.38), (0.72,-0.2), (0.2,-0.55), (-0.45,-0.4)}
+    \node[lbl, text=accent] at \p {$-$};
+  % Gaussian surface inside the conductor
+  \draw[guide] plot[smooth cycle, tension=.9]
+    coordinates {(-1.5,0) (-0.7,1.2) (1.0,1.1) (1.7,-0.3) (0.5,-1.3) (-1.0,-1.1)};
+  \node[lbl] at (1.45,0.95) {$S$};
+  % point charge
+  \node[point, label=right:{$q$}] at (0,0.05) {};
+  \node[lbl] at (2.0,-0.55) {$\vec{E}=0$};
+\end{tikzpicture}

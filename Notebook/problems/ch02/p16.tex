@@ -1,0 +1,31 @@
+\begin{problem}{2.16}
+\dade{میله‌ی بی‌نهایت به شعاع $R$ با $\rho$ یکنواخت.}
+\khaste{$E$ برای $r < R$ و $r > R$، با قانون گاوس.}
+\end{problem}
+
+\begin{solution}
+سطح گاوسی را استوانه‌ای هم‌محور به شعاع $r$ و طول $l$ می‌گیریم. به دلیل تقارن، $\vec{E}$ شعاعی است
+و از دو قاعده شاری نمی‌گذرد:
+\begin{align*}
+\oint_S \vec{E}\cdot d\vec{s} = E_r\, 2\pi r l = \frac{Q_{enc}}{\varepsilon_0}
+\end{align*}
+
+\textbf{$r > R$:}
+\begin{align*}
+Q_{enc} = \int_{-l/2}^{l/2}\int_0^{2\pi}\int_0^R \rho\, r'\, dr'\, d\theta\, dz = \pi \rho R^2 l
+\quad\implies\quad E_r = \frac{\rho R^2}{2\varepsilon_0 r}
+\end{align*}
+
+\textbf{$r < R$:}
+\begin{align*}
+Q_{enc} = \int_{-l/2}^{l/2}\int_0^{2\pi}\int_0^r \rho\, r'\, dr'\, d\theta\, dz = \pi \rho r^2 l
+\quad\implies\quad E_r = \frac{\rho r}{2\varepsilon_0}
+\end{align*}
+
+\answer{E_r(r) = \begin{cases} \dfrac{\rho r}{2\varepsilon_0} & r < R \\[6pt] \dfrac{\rho R^2}{2\varepsilon_0 r} & r > R \end{cases}}
+\end{solution}
+
+\begin{remark}[نکته]
+در $r > R$ میدان مانند بار خطی با $\lambda = \pi R^2 \rho$ است:
+$E_r = \lambda / 2\pi\varepsilon_0 r$، همان نتیجه حد $l \gg y$ در \pref{2.4}.
+\end{remark}

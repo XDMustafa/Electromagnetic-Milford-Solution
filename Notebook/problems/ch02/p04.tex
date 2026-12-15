@@ -1,0 +1,38 @@
+\begin{problem}{2.4}
+\dade{بار خطی یکنواخت $\lambda$ به طول $l$؛ حالت حدی $l\to\infty$.}
+\khaste{$\vec{E}$ در فاصله‌ی $r$ از خط، با انتگرال‌گیری مستقیم.}
+\begin{center}
+  \begin{minipage}[b]{0.49\linewidth}\centering \input{figures/ch02/p04a} \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\linewidth}\centering \input{figures/ch02/p04b} \end{minipage}
+\end{center}
+\end{problem}
+
+\begin{solution}
+\begin{align*}
+d\vec{E} &= \frac{1}{4\pi\varepsilon_0} \frac{dq}{{r'}^2}\, \hat{r}'
+          = \frac{1}{4\pi\varepsilon_0} \frac{\lambda\, dx'}{{x'}^2 + y^2}\, \hat{r}' \\
+dE_y &= dE\cos\theta', \qquad \cos\theta' = \frac{y}{r'} = \frac{y}{\sqrt{{x'}^2 + y^2}} \\
+dE_y &= \frac{1}{4\pi\varepsilon_0} \frac{\lambda y\, dx'}{({x'}^2+y^2)^{3/2}}
+\end{align*}
+مؤلفه‌های $x$ دو المان قرینه یکدیگر را خنثی می‌کنند، پس فقط $E_y$ می‌ماند:
+\begin{align*}
+E_y = \int dE_y = \frac{\lambda y}{4\pi\varepsilon_0} \int_{-l/2}^{l/2} \frac{dx'}{({x'}^2+y^2)^{3/2}}
+\end{align*}
+با جایگذاری $x' = y\tan\theta'$، $dx' = y\sec^2\theta'\,d\theta'$ و ${x'}^2 + y^2 = y^2\sec^2\theta'$:
+\begin{align*}
+\int_{-l/2}^{l/2} \frac{dx'}{({x'}^2+y^2)^{3/2}}
+= \int_{-\theta}^{\theta} \frac{y\sec^2\theta'}{y^3\sec^3\theta'}\, d\theta'
+= \frac{1}{y^2}\int_{-\theta}^{\theta} \cos\theta'\, d\theta' = \frac{2\sin\theta}{y^2}
+\end{align*}
+\begin{align*}
+E_y = \frac{1}{4\pi\varepsilon_0}\,\frac{2\lambda\sin\theta}{y}
+    = \frac{1}{4\pi\varepsilon_0} \frac{\lambda l}{y\sqrt{y^2+(l/2)^2}}
+\end{align*}
+\begin{align*}
+y \gg l:&\quad E_y \approx \frac{\lambda l}{4\pi\varepsilon_0 y^2} = \frac{q_{tot}}{4\pi\varepsilon_0 y^2} \\
+l \gg y:&\quad E_y \approx \frac{2\lambda}{4\pi\varepsilon_0 y} = \frac{\lambda}{2\pi\varepsilon_0 y}
+\end{align*}
+برای بار خطی بی‌نهایت ($l\to\infty$) در فاصله $r$:
+\answer{E = \frac{\lambda}{2\pi\varepsilon_0 r}}
+\end{solution}
+

@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \coordinate (S) at (0,0);
+  \coordinate (D) at (0,-1);
+  \coordinate (A) at (-1.2,-2.6);
+  \coordinate (B) at (1.2,-2.6);
+
+  % support and vertical
+  \draw[gray!70, line width=1pt] (-0.7,0) -- (0.7,0);
+  \draw[guide] (S) -- (0,-2.9);
+
+  % strings
+  \draw[line width=.6pt] (S) -- (A) node[midway, left,  lbl] {$l$};
+  \draw[line width=.6pt] (S) -- (B) node[midway, right, lbl] {$l$};
+
+  % angles
+  \pic[draw, angle radius=0.9cm, "$\theta$", angle eccentricity=1.4] {angle = A--S--D};
+  \pic[draw, angle radius=0.9cm, "$\theta$", angle eccentricity=1.4] {angle = D--S--B};
+
+  % charges
+  \fill[accent] (A) circle (0.13);
+  \fill[accent] (B) circle (0.13);
+  \node[lbl, below=3pt] at (A) {$m,\ q$};
+  \node[lbl, below=3pt] at (B) {$m,\ 2q$};
+\end{tikzpicture}

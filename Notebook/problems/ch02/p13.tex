@@ -1,0 +1,19 @@
+\begin{problem}{2.13}
+\dade{میدان جو رو به پایین: $200\,\text{V/m}$ در سطح زمین و $20\,\text{V/m}$ در ارتفاع $1400\,\text{m}$.}
+\khaste{(الف) چگالی بار متوسط بین این دو ارتفاع؛ (ب) علامت غالب بار.}
+\end{problem}
+
+\begin{solution}
+محور $z$ را رو به بالا می‌گیریم. میدان رو به پایین است، پس
+$E_z(0) = -200\ \text{V/m}$ و $E_z(h) = -20\ \text{V/m}$ با $h = 1400\ \text{m}$.
+با فرض اینکه میدان فقط به $z$ بستگی دارد:
+\begin{align*}
+\vec{\nabla}\cdot\vec{E} = \frac{dE_z}{dz} = \frac{\rho}{\varepsilon_0}
+\implies
+\bar{\rho} = \varepsilon_0\,\frac{E_z(h) - E_z(0)}{h}
+= 8.85\times10^{-12} \times \frac{-20-(-200)}{1400}
+\end{align*}
+الف)
+\answer{\bar{\rho} \approx 1.14\times10^{-12}\ \text{C/m}^3}
+ب) $\bar{\rho} > 0$، پس بار بیشتر از یون‌های مثبت تشکیل شده است.
+\end{solution}

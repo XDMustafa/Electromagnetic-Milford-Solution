@@ -1,0 +1,34 @@
+\begin{problem}{2.14}
+\dade{دو صفحه‌ی موازی بزرگ با چگالی سطحی $+\sigma$ و $-\sigma$ در فاصله‌ی $d$.}
+\khaste{$\vec{E}$ بین صفحه‌ها و بیرون آن‌ها، با قانون گاوس.}
+\begin{center}\input{figures/ch02/p14}\end{center}
+\end{problem}
+
+\begin{solution}
+
+فرض کنید دو صفحه نامتناهی و موازی در صفحات $z = 0$ و $z = d$ قرار دارند. صفحه اول در $z = 0$ دارای چگالی سطحی بار $\sigma > 0$ و صفحه دوم در $z = d$ دارای چگالی سطحی بار $-\sigma$ است. 
+
+طبق توضیحات زیر، میدان الکتریکی حاصل از یک صفحه نامتناهی با چگالی سطحی بار یکنواخت به صورت زیر است که همواره به سمت خارج از صفحه (برای بار مثبت) یا به سمت داخل صفحه (برای بار منفی) جهت‌گیری می‌کند و بزرگی آن مستقل از فاصله است:
+
+\[ \int_S \vec{E} \cdot d\vec{S} = E(z)A-E(-z)A=2E(z)A=\frac{\sigma A}{\varepsilon_0} \quad \longrightarrow E(z) = \frac{\sigma}{2\varepsilon_0} \]
+
+الف) ($0 < z < d$):
+
+\[ \vec{E}_{+} = \frac{\sigma}{2\varepsilon_0} \hat{z} ,\quad \vec{E}_{-} = \frac{\sigma}{2\varepsilon_0} \hat{z} \]
+
+\[ \vec{E}_{\text{total}} = \vec{E}_{+} + \vec{E}_{-} = \frac{\sigma}{2\varepsilon_0} \hat{z} + \frac{\sigma}{2\varepsilon_0} \hat{z}= \frac{\sigma}{\varepsilon_0} \hat{z} \]
+
+ب)
+
+($z > d$):
+
+\[ \vec{E}_{+} = \frac{\sigma}{2\varepsilon_0} \hat{z} , \quad \vec{E}_{-} = -\frac{\sigma}{2\varepsilon_0} \hat{z} \]
+
+\[ \vec{E}_{\text{tot}} = \frac{\sigma}{2\varepsilon_0} \hat{z} + \left( -\frac{\sigma}{2\varepsilon_0} \hat{z} \right) = \vec{0} \]
+
+($z < 0$):
+\[ \vec{E}_{+} = -\frac{\sigma}{2\varepsilon_0} \hat{z} , \quad \vec{E}_{-} = \frac{\sigma}{2\varepsilon_0} \hat{z} \]
+\[ \vec{E}_{\text{total}} = -\frac{\sigma}{2\varepsilon_0} \hat{z} + \frac{\sigma}{2\varepsilon_0} \hat{z} = \vec{0} \]
+
+\answer{E = \frac{\sigma}{\varepsilon_0}\ \ (0<z<d), \qquad E = 0\ \ (\text{بیرون صفحه‌ها})}
+\end{solution}

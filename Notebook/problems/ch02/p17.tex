@@ -1,0 +1,30 @@
+\begin{problem}{2.17}
+\dade{$\vec{E} = \dfrac{q}{4\pi\varepsilon_0}\,\dfrac{\vec{r}}{r^a}$.}
+\khaste{(الف) تاو و دیورژانس $\vec{r}/r^a$؛ (ب) چگالی بار $\rho(r)$ متناظر؛ (ج) پتانسیل.}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}
+\item
+\begin{align*}
+\left[\vec{\nabla}\times\left(\frac{\vec{r}}{r^a}\right)\right]_i
+ &= \varepsilon_{ijk}\,\partial_j\!\left(r_k\, r^{-a}\right)
+  = \varepsilon_{ijk}\left( r^{-a}\,\delta_{jk} - a\, r^{-a-2}\, r_j r_k \right) = 0
+\end{align*}
+چون $\varepsilon_{ijk}$ پادمتقارن و $\delta_{jk}$ و $r_j r_k$ متقارن‌اند.
+\begin{align*}
+\vec{\nabla}\cdot\left(\frac{\vec{r}}{r^a}\right)
+ = r^{-a}\,\partial_i r_i + r_i\,\partial_i r^{-a}
+ = 3r^{-a} - a\,r^{-a} = \frac{3-a}{r^a}
+\end{align*}
+\item
+\begin{align*}
+\rho = \varepsilon_0\, \vec{\nabla}\cdot\vec{E} = \frac{q}{4\pi}\,\frac{3-a}{r^a}
+\end{align*}
+\item
+\begin{align*}
+\varphi = -\frac{q}{4\pi\varepsilon_0} \int_{\infty}^{r} {r'}^{1-a}\, dr'
+        = \frac{q}{4\pi\varepsilon_0 (a-2)\, r^{a-2}} \qquad (a > 2)
+\end{align*}
+\end{enumerate}
+\end{solution}

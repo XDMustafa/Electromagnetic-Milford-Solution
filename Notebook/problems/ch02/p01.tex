@@ -1,0 +1,27 @@
+\begin{problem}{2.1}
+\dade{دو ذره‌ی هم‌جرم $m$ با بارهای $q$ و $2q$، آویخته از یک نقطه با دو نخ به طول $l$.}
+\khaste{زاویه‌ی $\theta$ هر نخ با قائم.}
+\begin{center}\input{figures/ch02/p01}\end{center}
+\end{problem}
+
+\begin{solution}
+\begin{align*}
+  \sum_{i} \vec{F}_{i} = 0 \implies
+  \begin{cases}
+    T \sin \theta - F = 0 \\
+    T \cos \theta - mg = 0
+  \end{cases}
+\end{align*}
+\begin{align*}
+F = \frac{q\,(2q)}{4\pi\varepsilon_0 (2l\sin\theta)^2} = \frac{q^2}{8\pi\varepsilon_0 l^2 \sin^2\theta}
+\implies \tan\theta = \frac{F}{mg} = \frac{q^2}{8\pi\varepsilon_0\, mg\, l^2 \sin^2\theta}
+\end{align*}
+برای $\theta \ll 1$ ($\tan\theta \approx \sin\theta \approx \theta$):
+\answer{\theta \approx \left( \frac{q^2}{8\pi \varepsilon_0\, mgl^2} \right)^{1/3}}
+\end{solution}
+\newpage
+\begin{numerics}[Codes/Milford_sol2.ipynb]
+\simfig[0.5]{ch02_p01_angle.pdf}{مقایسه حل دقیق با تقریب زاویه کوچک}
+\simfig[0.5]{ch02_p01_error.pdf}{تقریب زاویه کوچک تا حدود $62.2$ درجه کمتر از ۵٪ خطا دارد}
+\simfig[1]{ch02_p01_charge.pdf}{بار لازم برای هر زاویه}
+\end{numerics}

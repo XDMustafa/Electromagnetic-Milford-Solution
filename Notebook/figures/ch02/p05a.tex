@@ -1,0 +1,33 @@
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}]
+  \def\R{2}
+  \coordinate (O) at (0,0,0);
+  \coordinate (P) at (0,0,3);
+  \coordinate (A) at ({\R*cos(50)},{\R*sin(50)},0);
+
+  % ring
+  \draw[gray!35, line width=4pt] plot[domain=0:360, samples=90, smooth]
+        ({\R*cos(\x)},{\R*sin(\x)},0) -- cycle;
+  % charge element
+  \draw[accent, line width=4pt] plot[domain=44:56, samples=8] ({\R*cos(\x)},{\R*sin(\x)},0);
+  \node[lbl, below right] at (A) {$dq$};
+
+  % axes
+  \draw[axis] (O) -- (3.4,0,0) node[below left] {$x$};
+  \draw[axis] (O) -- (0,3.2,0) node[right] {$y$};
+  \draw[axis] (O) -- (0,0,4.3) node[above] {$z$};
+
+  % radius and azimuth
+  \draw[gray!80, line width=.4pt] (O) -- ({\R*cos(140)},{\R*sin(140)},0)
+        node[midway, above, lbl] {$R$};
+  \draw[gray!70, line width=.4pt] (O) -- (A);
+  \draw[gray!80, line width=.4pt] plot[domain=0:50, samples=20] ({0.7*cos(\x)},{0.7*sin(\x)},0);
+  \node[lbl] at ({1.0*cos(22)},{1.0*sin(22)},0) {$\phi'$};
+
+  % line to P and field
+  \draw[guide] (A) -- (P) node[midway, right, lbl] {$r$};
+  \draw[field] (P) -- ($(P)!-0.4!(A)$) node[above left, lbl] {$d\vec{E}$};
+
+  % point and height
+  \node[point, label=right:{$P$}] at (P) {};
+  \node[lbl, left] at (0,0,1.5) {$z$};
+\end{tikzpicture}

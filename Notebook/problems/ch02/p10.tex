@@ -1,0 +1,23 @@
+\begin{problem}{2.10}
+\dade{$\vec{E}$ در یک ناحیه همه‌جا موازی محور $x$.}
+\khaste{نشان دادن اینکه $\vec{E}$ به $y$ و $z$ وابسته نیست؛ و در نبود بار، به $x$ هم وابسته نیست.}
+\end{problem}
+
+\begin{solution}
+میدان را $\vec{E} = E_x(x,y,z)\,\hat{x}$ می‌گیریم. میدان الکتروستاتیکی پایستار است، یعنی $\vec{\nabla}\times\vec{E} = 0$:
+\begin{align*}
+\vec{\nabla}\times\vec{E} =
+\begin{vmatrix} \hat{x} & \hat{y} & \hat{z} \\ \partial_x & \partial_y & \partial_z \\ E_x & 0 & 0 \end{vmatrix}
+= \frac{\partial E_x}{\partial z}\,\hat{y} - \frac{\partial E_x}{\partial y}\,\hat{z} = 0
+\implies \frac{\partial E_x}{\partial y} = \frac{\partial E_x}{\partial z} = 0
+\end{align*}
+پس $E_x = E_x(x)$. اگر در این ناحیه باری نباشد، از قانون گاوس:
+\begin{align*}
+\vec{\nabla}\cdot\vec{E} = \frac{dE_x}{dx} = \frac{\rho}{\varepsilon_0} = 0 \implies E_x = \text{const}
+\end{align*}
+\answer{\vec{E} = E_0\,\hat{x}}
+\end{solution}
+
+\begin{numerics}
+\simfig[0.6]{ch02_p10.pdf}{}
+\end{numerics}

@@ -1,0 +1,155 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{milford}[2026/12/10 Milford solutions notebook]
+
+%% ---------- style switch: minimal | rule | soft | classic ----------
+\def\ms@style{2}
+\DeclareOption{minimal}{\def\ms@style{1}}
+\DeclareOption{rule}{\def\ms@style{2}}
+\DeclareOption{soft}{\def\ms@style{3}}
+\DeclareOption{classic}{\def\ms@style{4}}
+\ProcessOptions\relax
+
+%% ---------- packages: ALL before xepersian ----------
+\RequirePackage[top=1.25in,bottom=1.25in,right=1in,left=1in]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{caption}
+\RequirePackage{listings}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,angles,quotes,arrows.meta}
+\tikzset{
+  axis/.style    = {-{Stealth[length=5pt]}, line width=.5pt},
+  rod/.style     = {fill=gray!18, draw=gray!55, line width=.4pt},
+  element/.style = {fill=accent!55, draw=accent, line width=.4pt},
+  guide/.style   = {dashed, gray!70, line width=.5pt},
+  dim/.style     = {{Stealth[length=4pt]}-{Stealth[length=4pt]}, gray!80, line width=.4pt},
+  field/.style   = {-{Stealth[length=6pt]}, line width=.9pt},
+  point/.style   = {circle, fill, inner sep=1.3pt},
+  lbl/.style     = {font=\small},
+}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\RequirePackage{booktabs}
+\RequirePackage{etoolbox}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{fancyhdr}
+\RequirePackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\RequirePackage{hyperref}
+\RequirePackage{xepersian}          % must stay last
+
+%% ---------- fonts ----------
+\settextfont[Scale=1.1]{XB Niloofar}
+\setlatintextfont[Scale=1.0]{Times New Roman}
+\setdigitfont[Scale=1.1]{XB Niloofar}
+\newcommand{\len}[1]{\lr{#1}}
+
+%% ---------- colors: neutral palette + one accent ----------
+\definecolor{muted}{HTML}{6E7781}
+\definecolor{hair}{HTML}{D0D7DE}
+\definecolor{paper}{HTML}{F6F8FA}
+\colorlet{accent}{PineGreen!85!black}
+\hypersetup{colorlinks=true, linkcolor=accent, urlcolor=accent, citecolor=accent}
+
+%% ---------- code listings ----------
+\lstset{basicstyle=\ttfamily\footnotesize, numbers=left, numberstyle=\tiny\color{muted},
+  frame=single, rulecolor=\color{hair}, breaklines=true, columns=fullflexible,
+  keywordstyle=\color{accent}\bfseries, commentstyle=\color{muted}\itshape,
+  showstringspaces=false}
+
+%% ---------- wording in one place ----------
+\newcommand\ms@problemname{مسئله}
+\newcommand\ms@solutionname{پاسخ}
+\newcommand\ms@numericsname{بررسی عددی}
+\newcommand\ms@animname{انیمیشن}
+\newcommand\ms@readingname{مطالعه بیشتر}
+\newcommand\ms@repo{https://github.com/XDMustafa/Electromagnetic-Milford-Solution}
+
+%% ---------- box styles ----------
+\tcbset{ms/base/.style={enhanced, breakable, sharp corners, boxrule=0pt,
+  colback=white, colframe=white, boxsep=0pt, left=0pt, right=0pt,
+  top=0pt, bottom=0pt, before skip=4pt, after skip=10pt}}
+
+\ifcase\ms@style\or
+  %% 1 minimal: black text, thin rule under the heading
+  \tcbset{ms/statement/.style={ms/base}, ms/solution/.style={ms/base}}
+  \newcommand\ms@heading[1]{\noindent{\bfseries\ms@problemname~#1}\par
+    \vspace{3pt}{\color{hair}\hrule height .4pt}\vspace{6pt}}
+  \newcommand\ms@answer[1]{\boxed{#1}}
+\or
+  %% 2 rule: accent number, thin vertical rule beside solution blocks
+  \tcbset{ms/statement/.style={ms/base},
+          ms/solution/.style={ms/base, rightrule=.8pt, colframe=hair, right=10pt}}
+  \newcommand\ms@heading[1]{\noindent{\large\bfseries\color{accent}#1}\par\vspace{4pt}}
+  \newcommand\ms@answer[1]{\boxed{#1}}
+\or
+  %% 3 soft: light grey card for the statement
+  \tcbset{ms/statement/.style={ms/base, rounded corners, arc=3pt, colback=paper,
+            left=8pt, right=8pt, top=6pt, bottom=6pt},
+          ms/solution/.style={ms/base}}
+  \newcommand\ms@heading[1]{\noindent{\bfseries\color{accent}\ms@problemname~#1}\par\vspace{4pt}}
+  \newcommand\ms@answer[1]{{\setlength\fboxsep{5pt}\fcolorbox{hair}{paper}{$\displaystyle #1$}}}
+\or
+  %% 4 classic: close to the current look, green solutions
+  \tcbset{ms/statement/.style={ms/base},
+          ms/solution/.style={ms/base, coltext=PineGreen}}
+  \newcommand\ms@heading[1]{\noindent{\bfseries\ms@problemname~#1}\par\vspace{2pt}}
+  \newcommand\ms@answer[1]{\boxed{#1}}
+\fi
+
+%% ---------- helpers ----------
+\newcommand\ms@label[1]{{\small\bfseries\color{muted}#1}\par\smallskip}
+% link to a file in the repo:  \codelink{Codes/manim/ch02_p05_disk.py}
+\newcommand\codelink[1]{\href{\ms@repo/blob/main/\detokenize{#1}}{\lr{\ttfamily\small\detokenize{#1}}}}
+% boxed final answer:  \answer{x = 2a}
+\newcommand\answer[1]{\[\ms@answer{#1}\]}
+% cross-reference another problem:  \pref{2.5}
+\newcommand\pref[1]{\ms@problemname~\ref{p:#1}}
+% sources at the end of a problem:  \furtherreading{reitz,griffiths}
+\newcommand\furtherreading[1]{\par\medskip{\small\color{muted}\ms@readingname:~\cite{#1}}\par}
+% figure:  \simfig[width]{file}{caption}   (empty caption allowed)
+\newcommand\simfig[3][0.8]{%
+  \begin{center}\includegraphics[width=#1\linewidth]{#2}%
+  \ifstrempty{#3}{}{\captionof{figure}{#3}}\end{center}}
+
+%% ---------- equation numbers follow the problem: (2.1.3) ----------
+\def\ms@pnum{\thechapter}
+\renewcommand\theequation{\ms@pnum.\arabic{equation}}
+\renewcommand\theHequation{\ms@pnum.\arabic{equation}}
+\setcounter{tocdepth}{1}
+
+%% ---------- environments ----------
+\newcounter{msproblem}
+\newenvironment{problem}[1]{%
+  \par\addvspace{1.2\baselineskip}%
+  \gdef\ms@pnum{#1}\setcounter{equation}{0}%
+  \refstepcounter{msproblem}\def\@currentlabel{#1}\label{p:#1}%
+  \addcontentsline{toc}{section}{\ms@problemname~#1}%
+  \ms@heading{#1}\begin{tcolorbox}[ms/statement]%
+}{\end{tcolorbox}}
+
+\newtcolorbox{solution}{ms/solution, before upper={\ms@label{\ms@solutionname}}}
+\newtcolorbox{numerics}[1][]{ms/solution,
+  before upper={\ms@label{\ms@numericsname\ifstrempty{#1}{}{\quad\codelink{#1}}}}}
+\newtcolorbox{animation}[1][]{ms/solution,
+  before upper={\ms@label{\ms@animname\ifstrempty{#1}{}{\quad\codelink{#1}}}}}
+\newtcolorbox{remark}[1][نکته]{ms/solution, before upper={\ms@label{#1}}}
+
+%% image beside text, no float:
+%%   \begin{sidefig}[0.35]{file.png} ... \end{sidefig}
+\newenvironment{sidefig}[2][0.35]{%
+  \par\smallskip\noindent
+  \begin{minipage}[c]{#1\linewidth}\centering
+    \includegraphics[width=\linewidth]{#2}%
+  \end{minipage}\hfill
+  \begin{minipage}[c]{\dimexpr\linewidth-#1\linewidth-1.5em\relax}%
+}{%
+  \end{minipage}\par\smallskip}
+
+%% ---------- problem summary (instead of the book's wording) ----------
+%%   \dade{...}    data: numbers, quantities, conditions
+%%   \khaste{...}  what is asked, in our own words
+\newcommand\dade[1]{\par\noindent{\small\bfseries\color{muted}داده‌ها:}\enspace #1\par\smallskip}
+\newcommand\khaste[1]{\par\noindent{\small\bfseries\color{muted}خواسته:}\enspace #1\par}
+
+\endinput

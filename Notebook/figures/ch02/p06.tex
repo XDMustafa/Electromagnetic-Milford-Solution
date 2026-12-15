@@ -1,0 +1,49 @@
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}]
+  \def\R{2}  \def\tA{45}  \def\pA{70}   % sphere radius, theta and phi of the element
+  \coordinate (O)  at (0,0,0);
+  \coordinate (P)  at (0,0,3.4);
+  \coordinate (Zt) at (0,0,1);
+  \coordinate (A)  at ({\R*sin(\tA)*cos(\pA)},{\R*sin(\tA)*sin(\pA)},{\R*cos(\tA)});
+  \coordinate (Ap) at ({\R*sin(\tA)*cos(\pA)},{\R*sin(\tA)*sin(\pA)},0);
+  \coordinate (Zc) at (0,0,{\R*cos(\tA)});
+
+  % sphere and equator (front solid, back dashed)
+  \draw[rod] (O) circle[radius=2cm];
+  \draw[gray!55, line width=.4pt]
+        plot[domain=-90:90, samples=60, smooth] ({\R*cos(\x)},{\R*sin(\x)},0);
+  \draw[gray!55, line width=.4pt, dashed]
+        plot[domain=90:270, samples=60, smooth] ({\R*cos(\x)},{\R*sin(\x)},0);
+
+  % surface element da
+  \draw[element]
+    ({\R*sin(\tA-5)*cos(\pA-6)},{\R*sin(\tA-5)*sin(\pA-6)},{\R*cos(\tA-5)}) --
+    ({\R*sin(\tA-5)*cos(\pA+6)},{\R*sin(\tA-5)*sin(\pA+6)},{\R*cos(\tA-5)}) --
+    ({\R*sin(\tA+5)*cos(\pA+6)},{\R*sin(\tA+5)*sin(\pA+6)},{\R*cos(\tA+5)}) --
+    ({\R*sin(\tA+5)*cos(\pA-6)},{\R*sin(\tA+5)*sin(\pA-6)},{\R*cos(\tA+5)}) -- cycle;
+
+  % axes
+  \draw[axis] (O) -- (3.2,0,0) node[below left] {$x$};
+  \draw[axis] (O) -- (0,3.0,0) node[right] {$y$};
+  \draw[axis] (O) -- (0,0,4.3) node[above] {$z$};
+
+  % projections of the element
+  \draw[guide] (A) -- (Zc);
+  \draw[guide] (A) -- (Ap);
+  \draw[guide] (O) -- (Ap);
+
+  % radius vector and distance to P
+  \draw[-{Stealth[length=5pt]}, line width=.6pt] (O) -- (A)
+        node[midway, below right, lbl] {$R$};
+  \draw[line width=.5pt] (P) -- (A) node[midway, above right, lbl] {$r$};
+
+  % angles
+  \pic[draw, angle radius=0.6cm, "$\theta$", angle eccentricity=1.5] {angle = A--O--Zt};
+  \draw[gray!80, line width=.4pt]
+        plot[domain=0:\pA, samples=20] ({0.8*cos(\x)},{0.8*sin(\x)},0);
+  \node[lbl] at ({1.1*cos(\pA/2)},{1.1*sin(\pA/2)},0) {$\phi$};
+  \pic[draw, angle radius=0.9cm, "$\beta$", angle eccentricity=1.35] {angle = O--P--A};
+
+  % point P and its height
+  \node[point, label=left:{$P$}] at (P) {};
+  \node[lbl, left] at (0,0,2.7) {$z$};
+\end{tikzpicture}

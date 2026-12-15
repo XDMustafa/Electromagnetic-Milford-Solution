@@ -1,0 +1,34 @@
+\begin{problem}{2.9}
+\dade{استوانه به شعاع $R$ و طول $L$ با $\rho$ یکنواخت.}
+\khaste{$\varphi$ روی محور، بیرون استوانه.}
+\begin{center}\input{figures/ch02/p09}\end{center}
+\end{problem}
+
+\begin{solution}
+استوانه را به قرص‌های نازکی به ضخامت $dx$ تقسیم می‌کنیم. از \pref{2.5}، پتانسیل یک قرص با چگالی سطحی
+$\sigma$ در فاصله $x$ روی محور آن برابر است با
+\begin{align*}
+d\varphi = \frac{\sigma}{2\varepsilon_0}\left( \sqrt{R^2 + x^2} - x \right),
+\qquad \sigma \to \rho\, dx
+\end{align*}
+نقطه بیرون استوانه است ($z > L/2$)، پس $x$ همیشه مثبت است:
+\begin{align*}
+\varphi(z) &= \frac{\rho}{2\varepsilon_0} \int_{z-L/2}^{z+L/2} \left( \sqrt{R^2 + x^2} - x \right) dx \\
+&= \frac{\rho}{4\varepsilon_0}
+   \Big[ x\sqrt{R^2 + x^2} + R^2 \ln\!\left( x + \sqrt{R^2 + x^2} \right) - x^2 \Big]_{z-L/2}^{z+L/2}
+\end{align*}
+با $z_\pm = z \pm \frac{L}{2}$ و $z_+^2 - z_-^2 = 2zL$:
+\answer{\varphi(z) = \frac{\rho}{4\varepsilon_0} \left\{
+  z_+\sqrt{R^2 + z_+^2} - z_-\sqrt{R^2 + z_-^2}
+  + R^2 \ln\frac{z_+ + \sqrt{R^2 + z_+^2}}{z_- + \sqrt{R^2 + z_-^2}} - 2zL \right\}}
+\end{solution}
+
+\begin{remark}[بررسی درستی]
+در فاصله‌های دور ($z \gg L, R$) استوانه مثل یک بار نقطه‌ای با $Q = \rho\pi R^2 L$ دیده می‌شود
+و جواب باید به $\varphi \approx \dfrac{Q}{4\pi\varepsilon_0 z} = \dfrac{\rho R^2 L}{4\varepsilon_0 z}$ برسد.
+برای نقطه زیر استوانه ($z < -L/2$)، به دلیل تقارن همین فرمول با $|z|$ برقرار است.
+\end{remark}
+\newpage
+\begin{numerics}[Codes/Milford_sol2.ipynb]
+\simfig[0.9]{ch02_p09.pdf}{پتانسیل روی محور استوانه ($R=1$، $L=2$) در مقایسه با پتانسیل بار نقطه‌ای $Q=\rho\pi R^2 L$؛ با دور شدن از استوانه دو منحنی بر هم منطبق می‌شوند}
+\end{numerics}

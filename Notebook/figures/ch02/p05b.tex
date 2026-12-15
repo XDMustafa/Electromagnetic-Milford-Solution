@@ -1,0 +1,43 @@
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}]
+  \def\R{2}
+  \coordinate (O) at (0,0,0);
+  \coordinate (P) at (0,0,3);
+  \coordinate (A) at ({\R*cos(50)},{\R*sin(50)},0);
+  \coordinate (B) at ({\R*cos(230)},{\R*sin(230)},0);
+
+  % ring and two opposite elements
+  \draw[gray!35, line width=4pt] plot[domain=0:360, samples=90, smooth]
+        ({\R*cos(\x)},{\R*sin(\x)},0) -- cycle;
+  \draw[accent, line width=4pt] plot[domain=44:56,   samples=8] ({\R*cos(\x)},{\R*sin(\x)},0);
+  \draw[accent, line width=4pt] plot[domain=224:236, samples=8] ({\R*cos(\x)},{\R*sin(\x)},0);
+  \node[lbl, below right] at (A) {$dq$};
+  \node[lbl, above left]  at (B) {$dq$};
+
+  % axes
+  \draw[axis] (O) -- (3.4,0,0) node[below left] {$x$};
+  \draw[axis] (O) -- (0,3.2,0) node[right] {$y$};
+  \draw[axis] (O) -- (0,0,4.6) node[above] {$z$};
+
+  % diameter through both elements, azimuth and radius
+  \draw[gray!70, line width=.4pt] (B) -- (A);
+  \draw[gray!80, line width=.4pt] plot[domain=0:50, samples=20] ({0.7*cos(\x)},{0.7*sin(\x)},0);
+  \node[lbl] at ({1.0*cos(22)},{1.0*sin(22)},0) {$\phi'$};
+  \node[lbl, below] at ($(O)!0.55!(A)$) {$R$};
+
+  % lines to P
+  \draw[guide] (A) -- (P) node[midway, right, lbl] {$r$};
+  \draw[guide] (B) -- (P) node[midway, left,  lbl] {$r$};
+
+  % angles at P
+  \pic[draw, angle radius=0.8cm] {angle = O--P--A};
+  \pic[draw, angle radius=0.8cm] {angle = B--P--O};
+  \node[lbl] at ($(P)+(279:1.05)$) {$\theta$};
+  \node[lbl] at ($(P)+(260:1.05)$) {$\theta$};
+
+  % field contributions
+  \draw[field] (P) -- ($(P)!-0.4!(A)$) node[above left,  lbl] {$d\vec{E}$};
+  \draw[field] (P) -- ($(P)!-0.4!(B)$) node[above right, lbl] {$d\vec{E}$};
+
+  \node[point, label=right:{$P$}] at (P) {};
+  \node[lbl, left] at (0,0,1.5) {$z$};
+\end{tikzpicture}

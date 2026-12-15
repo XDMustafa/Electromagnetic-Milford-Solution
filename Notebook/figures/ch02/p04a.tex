@@ -1,0 +1,34 @@
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \coordinate (O)  at (0,0);
+  \coordinate (P)  at (0,3);
+  \coordinate (Xp) at (1.2,0);
+  \coordinate (L)  at (2.5,0);
+
+  % axes
+  \draw[axis] (-3,0) -- (3.2,0) node[right] {$x$};
+  \draw[axis] (0,-0.2) -- (0,3.8) node[above] {$y$};
+
+  % rod and charge element
+  \draw[rod]     (-2.5,-0.08) rectangle (2.5,0.08);
+  \draw[element] (1.05,-0.08) rectangle (1.35,0.08);
+  \node[lbl, above] at (1.2,0.08) {$dx'$};
+
+  % lines to P
+  \draw[guide] (P) -- (Xp) node[midway, left,  lbl] {$r'$};
+  \draw[guide] (P) -- (L)  node[midway, right, lbl] {$r$};
+
+  % angles
+  \pic[draw, angle radius=1.0cm] {angle = O--P--Xp};
+  \pic[draw, angle radius=1.6cm] {angle = O--P--L};
+  \node[lbl] at ($(P)+(281:1.28)$) {$\theta'$};
+  \node[lbl] at ($(P)+(290:1.88)$) {$\theta$};
+
+  % points
+  \node[point, label=above right:{$P$}] at (P) {};
+  \node[lbl, below left] at (O) {$O$};
+
+  % dimensions
+  \draw[dim] (-0.35,0) -- (-0.35,3) node[midway, left, lbl] {$y$};
+  \draw[dim] (0,-0.45) -- (1.2,-0.45) node[midway, below, lbl] {$x'$};
+  \draw[dim] (-2.5,-0.95) -- (2.5,-0.95) node[midway, below, lbl] {$\ell$};
+\end{tikzpicture}

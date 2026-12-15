@@ -1,0 +1,30 @@
+\begin{problem}{2.6}
+\dade{پوسته‌ی کروی نازک به شعاع $R$ با بار کل $Q$ به‌طور یکنواخت.}
+\khaste{$\varphi$ داخل و خارج پوسته، با انتگرال‌گیری مستقیم.}
+\end{problem}
+
+\begin{solution}
+\begin{center}  
+\begin{minipage}[b]{0.49\linewidth}\centering \input{figures/ch02/p06} \end{minipage}
+\end{center}
+
+\begin{align*}
+\varphi(z_0) &= \frac{1}{4\pi\varepsilon_0} \int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^\infty
+  \frac{\sigma\,\delta(r'-R)}{\sqrt{{r'}^2 + z_0^2 - 2r'z_0\cos\theta'}}\,
+  {r'}^2 \sin\theta'\, dr'\, d\theta'\, d\phi' \\
+&= \frac{\sigma R^2}{2\varepsilon_0} \int_0^{\pi} \frac{\sin\theta'\, d\theta'}{\sqrt{R^2 + z_0^2 - 2Rz_0\cos\theta'}}
+ = \frac{Q}{8\pi\varepsilon_0}\, \frac{|R+z_0| - |R-z_0|}{R\, z_0}
+ \qquad \left(\sigma = \frac{Q}{4\pi R^2}\right)
+\end{align*}
+
+\begin{enumerate}
+\item
+\begin{align*}
+r < R: \varphi(r) &= \frac{Q}{8\pi \varepsilon_0} \frac{R+r-(R-r)}{Rr} = \boxed{\frac{Q}{4\pi \varepsilon_0 R}}
+\end{align*}
+\item
+\begin{align*}
+r > R: \varphi(r) &= \frac{Q}{8\pi \varepsilon_0} \frac{R+r+(R-r)}{Rr} = \boxed{\frac{Q}{4\pi \varepsilon_0 r}}
+\end{align*}
+\end{enumerate}
+\end{solution}

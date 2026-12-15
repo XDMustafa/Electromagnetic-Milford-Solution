@@ -1,0 +1,40 @@
+\begin{tikzpicture}[x={(-0.42cm,-0.32cm)}, y={(1cm,0cm)}, z={(0cm,1cm)}]
+  \def\R{2}  \def\ri{1.15}  \def\ro{1.45}
+  \coordinate (O) at (0,0,0);
+  \coordinate (P) at (0,0,3);
+  \coordinate (A) at ({1.3*cos(50)},{1.3*sin(50)},0);
+
+  % disk
+  \fill[gray!18] plot[domain=0:360, samples=90, smooth] ({\R*cos(\x)},{\R*sin(\x)},0) -- cycle;
+  \draw[gray!55, line width=.4pt] plot[domain=0:360, samples=90, smooth]
+        ({\R*cos(\x)},{\R*sin(\x)},0) -- cycle;
+  % thin ring between r' and r'+dr'
+  \fill[accent!55, even odd rule]
+        plot[domain=0:360, samples=90, smooth] ({\ro*cos(\x)},{\ro*sin(\x)},0) -- cycle
+        plot[domain=0:360, samples=90, smooth] ({\ri*cos(\x)},{\ri*sin(\x)},0) -- cycle;
+
+  % axes
+  \draw[axis] (O) -- (3.4,0,0) node[below left] {$x$};
+  \draw[axis] (O) -- (0,3.2,0) node[right] {$y$};
+  \draw[axis] (O) -- (0,0,4.3) node[above] {$z$};
+
+  % radii
+  \draw[gray!80, line width=.4pt] (O) -- ({\R*cos(150)},{\R*sin(150)},0)
+        node[pos=0.8, above, lbl] {$R$};
+  \draw[line width=.4pt] (O) -- ({\ri*cos(110)},{\ri*sin(110)},0)
+        node[midway, above, lbl] {$r'$};
+  \node[lbl] at ({1.75*cos(100)},{1.75*sin(100)},0) {$dr'$};
+
+  % charge element
+  \draw[-{Stealth[length=4pt]}, line width=.4pt] ({2.6*cos(30)},{2.6*sin(30)},0)
+        node[below right, lbl] {$dq$} -- ($(A)+(0.05,0.05,0)$);
+
+  % line to P, angle and field
+  \draw[guide] (A) -- (P) node[midway, right, lbl] {$r$};
+  \pic[draw, angle radius=0.9cm] {angle = O--P--A};
+  \node[lbl] at ($(P)+(280:1.15)$) {$\theta$};
+  \draw[field] (P) -- ($(P)!-0.4!(A)$) node[above left, lbl] {$d\vec{E}$};
+
+  \node[point, label=right:{$P$}] at (P) {};
+  \node[lbl, left] at (0,0,1.5) {$z$};
+\end{tikzpicture}

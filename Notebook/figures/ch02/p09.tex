@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \def\L{4} \def\r{0.9} \def\e{0.28} \def\xp{2.3}   % length, radius, ellipse depth, disk position
+  \coordinate (P) at (-1.8,0);
+
+  % cylinder body
+  \fill[gray!18] (0,-\r) -- (\L,-\r) arc[start angle=-90, end angle=90, x radius=\e, y radius=\r]
+                 -- (0,\r) arc[start angle=90, end angle=270, x radius=\e, y radius=\r] -- cycle;
+  \draw[gray!55, line width=.4pt] (0,\r) -- (\L,\r) (0,-\r) -- (\L,-\r);
+  \draw[gray!55, line width=.4pt] (\L,0) ellipse[x radius=\e, y radius=\r];
+  \draw[gray!55, line width=.4pt] (0,-\r) arc[start angle=270, end angle=90, x radius=\e, y radius=\r];
+  \draw[gray!55, line width=.4pt, dashed] (0,-\r) arc[start angle=-90, end angle=90, x radius=\e, y radius=\r];
+
+  % disk element
+  \fill[accent!55] (\xp,0) ellipse[x radius=\e*0.5, y radius=\r];
+  \draw[accent, line width=.4pt] (\xp,0) ellipse[x radius=\e*0.5, y radius=\r];
+  \node[lbl, above] at (\xp,\r) {$dx$};
+
+  % axis and point
+  \draw[axis] (-2.3,0) -- (\L+1,0);
+  \node[point, label=below:{$P$}] at (P) {};
+
+  % dimensions
+  \draw[dim] (0,\r+0.45) -- (\L,\r+0.45) node[midway, above, lbl] {$L$};
+  \draw[dim] (P) ++(0,-0.75) -- (\xp,-0.75-0) node[midway, below, lbl] {$x$};
+  \draw[dim] (P) ++(0,-1.35) -- (\L/2,-1.35) node[midway, below, lbl] {$z$};
+  \draw[dim] (\L,0) -- (\L,-\r) node[midway, right, lbl] {$R$};
+\end{tikzpicture}

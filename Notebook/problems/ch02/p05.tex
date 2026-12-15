@@ -1,0 +1,69 @@
+\begin{problem}{2.5}
+\dade{(الف) قرص به شعاع $R$ با $\sigma$ یکنواخت.
+(ب) استوانه به شعاع $R$ و طول $L$ روی محور $z$، مبدأ در مرکز، $\rho(z) = \rho_0 + \beta z$؛ بار $q$ در مرکز.}
+\khaste{(الف) $\vec{E}$ روی محور قرص در فاصله‌ی $z$؛ (ب) نیروی وارد بر $q$.}
+\begin{center}
+  \begin{minipage}[b]{0.49\linewidth}\centering \input{figures/ch02/p05a} \end{minipage}\hfill
+  \begin{minipage}[b]{0.49\linewidth}\centering \input{figures/ch02/p05b} \end{minipage}
+\end{center}
+\end{problem}
+
+\begin{solution}
+\begin{center}
+  \input{figures/ch02/p05c}
+\end{center}
+\begin{enumerate}
+\item
+\begin{align*}
+dq &= \sigma da = \sigma(2\pi r' dr') \quad \quad r = ({r'}^2 + z^2)^{1/2} \\
+d\varphi &= \frac{1}{4\pi\varepsilon_0} \frac{q}{r} = \frac{1}{4\pi\varepsilon_0} \frac{\sigma (2\pi r' dr')}{\sqrt{{r'}^2 + z^2}} \\
+\varphi &= \frac{\sigma}{4\pi \varepsilon_0} \int_0^R \frac{2\pi r' dr'}{\sqrt{{r'}^2 + z^2}} = \frac{\sigma}{2\varepsilon_0} {\sqrt{r^2 + z^2}}
+\end{align*}
+
+\begin{align*}
+\vec{E} &= -\partial_z \varphi\, \hat{k} \\
+\vec{E} &= \frac{-\sigma}{2\varepsilon_0} \left\{ \frac{2z}{2\sqrt{R^2+z^2}} - 1 \right\} \hat{k}
+         = \frac{\sigma}{2\varepsilon_0} \left\{ 1 - \frac{z}{\sqrt{R^2 + z^2}} \right\} \hat{k} \qquad (|z| = z) \\
+\vec{E} &= \frac{-\sigma}{2\varepsilon_0} \left\{ \frac{2z}{2\sqrt{R^2+z^2}} + 1 \right\} \hat{k}
+         = -\frac{\sigma}{2\varepsilon_0} \left\{ 1 + \frac{z}{\sqrt{R^2 + z^2}} \right\} \hat{k} \qquad (|z| = -z) \\
+\end{align*}
+\answer{\vec{E}(z) = \frac{\sigma}{2\varepsilon_0} \left\{ \frac{z}{|z|} - \frac{z}{\sqrt{R^2 + z^2}} \right\} \hat{k}}
+
+\item
+\begin{align*}
+\varphi(0,0,z) &= \frac{1}{4\pi\varepsilon_0} \int_{-L/2}^{L/2} \int_{0}^{2\pi} \int_{0}^{R}
+  \frac{\rho_0 + \beta z'}{\sqrt{{r'}^2 + (z-z')^2}}\, r'\, dr'\, d\theta'\, dz' \\
+&= \frac{1}{2\varepsilon_0} \int_{-L/2}^{L/2} (\rho_0 + \beta z')
+  \left\{ \sqrt{R^2 + (z-z')^2} - |z-z'| \right\} dz'
+\end{align*}
+\begin{align*}
+E_z(z) &= -\partial_z \varphi
+  = -\frac{1}{2\varepsilon_0} \int_{-L/2}^{L/2} (\rho_0 + \beta z')
+  \left\{ \frac{z-z'}{\sqrt{R^2 + (z-z')^2}} - \operatorname{sgn}(z-z') \right\} dz' \\
+E_z(0) &= \frac{1}{2\varepsilon_0} \int_{-L/2}^{L/2} (\rho_0 + \beta z')
+  \left\{ \frac{z'}{\sqrt{R^2 + {z'}^2}} - \operatorname{sgn}(z') \right\} dz'
+\end{align*}
+آکولاد تابعی فرد از $z'$ است؛ پس سهم $\rho_0$ صفر می‌شود و فقط سهم $\beta$ می‌ماند:
+\begin{align*}
+E_z(0) &= \frac{\beta}{2\varepsilon_0} \int_{-L/2}^{L/2}
+  \left\{ \frac{{z'}^2}{\sqrt{R^2 + {z'}^2}} - |z'| \right\} dz'
+  = \frac{\beta}{\varepsilon_0} \int_{0}^{L/2}
+  \left\{ \frac{{z'}^2}{\sqrt{R^2 + {z'}^2}} - z' \right\} dz'
+\end{align*}
+با انتگرال
+\begin{align*}
+\int \frac{{z'}^2}{\sqrt{R^2 + {z'}^2}}\, dz'
+  = \frac{z'}{2}\sqrt{R^2 + {z'}^2} - \frac{R^2}{2} \ln\!\left( z' + \sqrt{R^2 + {z'}^2} \right)
+\end{align*}
+و $a = L/2$:
+\begin{align*}
+E_z(0) &= \frac{\beta}{2\varepsilon_0}
+  \left[ a\sqrt{R^2+a^2} - a^2 - R^2 \ln\frac{a+\sqrt{R^2+a^2}}{R} \right] \\
+&= \frac{\beta}{8\varepsilon_0}
+  \left[ L\sqrt{4R^2+L^2} - L^2 - 4R^2 \ln\frac{L+\sqrt{4R^2+L^2}}{2R} \right]
+\end{align*}
+\answer{\vec{F} = q\,E_z(0)\,\hat{k}
+  = -\frac{q\beta}{8\varepsilon_0}
+  \left[ L^2 + 4R^2 \ln\frac{L+\sqrt{4R^2+L^2}}{2R} - L\sqrt{4R^2+L^2} \right] \hat{k}}
+\end{enumerate}
+\end{solution}
